@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: compile-fortune
+        name: Compile fortune database
+        entry: task compile
+        language: system
+        files: ^failures$
+        pass_filenames: false
