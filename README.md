@@ -1,4 +1,17 @@
 # Fortune Failures Database
 
+## Building
+
+Compile the fortune database:
+
+```
+task compile
+```
+
 ## Installing
-Move `failures` and `failures.dat` into your fortune folder (Check `man fortune` for location).
+
+```
+task install
+```
+
+This automatically detects your fortune directory and copies the files there.

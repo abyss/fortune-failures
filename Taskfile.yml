@@ -1,0 +1,21 @@
+version: "3"
+
+vars:
+  FORTUNE_DIR:
+    sh: fortune -f 2>&1 | head -1 | awk '{print $2}'
+
+tasks:
+  compile:
+    desc: Compile the fortune database
+    cmds:
+      - strfile failures failures.dat
+    sources:
+      - failures
+    generates:
+      - failures.dat
+
+  install:
+    desc: Install into the fortune database directory
+    deps: [compile]
+    cmds:
+      - cp failures failures.dat {{.FORTUNE_DIR}}/
